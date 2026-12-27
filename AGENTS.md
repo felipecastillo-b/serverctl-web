@@ -65,8 +65,10 @@ Current facts embedded in the page:
 - Styles and palette tokens: `src/styles/global.css`
 - Assets: `src/assets/` (`demo.gif`, `dashboard.png`, `processes.png`, `services.png`,
   `storage.png`, `network.png`)
-- Deployment: `.github/workflows/pages.yml`; config in `astro.config.mjs` (`site`, optional
-  `base`); `public/CNAME`, `public/robots.txt`, `public/sitemap.xml`, `public/.nojekyll`
+- Deployment: Cloudflare Pages Git integration (production branch `main`, build command
+  `pnpm build`, output directory `dist`, env `NODE_VERSION=22.23.4` and `PNPM_VERSION=11.22.0`);
+  config in `astro.config.mjs` (`site`, optional `base`); `public/robots.txt`,
+  `public/sitemap.xml`
 - Repo docs: `README.md`, `ARCHITECTURE.md`, `ROADMAP.md`, `CONTRIBUTING.md`
 
 ## Editing rules

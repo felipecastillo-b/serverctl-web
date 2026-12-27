@@ -50,11 +50,8 @@ src/
   styles/global.css         all styles and palette custom properties
   assets/                   demo.gif and the five PNG screenshots
 public/favicon.svg          terminal-prompt favicon
-public/CNAME                custom domain for GitHub Pages
 public/robots.txt           search indexing rules + sitemap URL
 public/sitemap.xml          single-page sitemap
-public/.nojekyll            keep _astro/ assets on GitHub Pages
-.github/workflows/pages.yml GitHub Pages deployment
 ```
 
 ## Content and copy
@@ -78,41 +75,50 @@ the serverctl repo's `docs/assets/`. The build imports them through Astro's asse
 never fetches or copies them from another repository. `demo.gif` is rendered with a plain `<img>`
 (GIFs are not optimized by Astro); the PNGs use `astro:assets` `<Image>` / `getImage`.
 
-## Deployment and hosting
+## Deployment
 
-The site is fully static: `pnpm build` writes `dist/`, which any static host can serve. It is
-configured for the custom domain `https://serverctl.opencodex.app` at the domain root:
+Hosting is **Cloudflare Pages** with Git integration, serving the custom domain
+`https://serverctl.opencodex.app` from the domain root.
+
+### Cloudflare Pages settings
+
+- **Production branch:** `main`
+- **Framework preset:** `Astro`
+- **Build command:** `pnpm build`
+- **Build output directory:** `dist`
+- **Root directory:** `/`
+- **Environment variables:** `NODE_VERSION=22.23.4` and `PNPM_VERSION=11.22.0`
+
+Pushes to `main` trigger a build and deployment; each build counts toward the Free plan's 500
+builds/month. Because `opencodex.app` is a Cloudflare zone, adding
+`serverctl.opencodex.app` under the Pages project's **Custom domains** creates the `CNAME`
+record (`serverctl` -> `<project>.pages.dev`) and the TLS certificate automatically.
+
+`astro.config.mjs` sets:
 
 ```js
-// astro.config.mjs
 site: 'https://serverctl.opencodex.app',
 ```
 
 No `base` path is set. Internal links and anchors read `import.meta.env.BASE_URL`, so they keep
-working if a subpath is configured later. `public/CNAME` pins the custom domain for GitHub Pages
-(harmless on other hosts; remove it if you do not use GitHub Pages).
+working if a subpath is configured later. `public/robots.txt` and `public/sitemap.xml` declare
+the canonical URL for search crawlers.
 
-### Hosting options
+Cloudflare's 2026 documentation recommends Workers Builds/Static Assets for new Git-connected
+projects; Pages remains supported and the same `dist/` deploys there with a Wrangler config
+pointing at `dist/`.
 
-- **GitHub Pages (workflow included):** Push to `main` runs `.github/workflows/pages.yml`
-  (`actions/checkout@v7`, `withastro/action@v6`, `actions/deploy-pages@v5`). In the repository
-  settings, set **Pages -> Build and deployment -> Source** to **GitHub Actions**. For
-  `serverctl.opencodex.app`, create a DNS `CNAME` record for `serverctl` pointing to
-  `felipecastillo-b.github.io` (or follow GitHub's custom domain UI), set the custom domain in
-  Pages, and enable **Enforce HTTPS**.
-- **Cloudflare Pages:** Connect the GitHub repo, build command `pnpm build`, output directory
-  `dist`. Add `serverctl.opencodex.app` under Custom domains and create the DNS record
-  Cloudflare shows.
-- **Netlify:** Add a new site from Git, build command `pnpm build`, publish directory `dist`.
-  Add the custom domain and point DNS as Netlify instructs.
-- **Vercel:** Import the repo, framework Astro, build command `pnpm build`, output directory
-  `dist`. Add the domain in project settings and configure DNS.
-- **Any static host or object storage + CDN** (for example S3 + CloudFront, Cloudflare R2,
-  nginx): upload `dist/`, point the `serverctl` DNS record at it, and enable TLS.
+### Other static hosts
 
-For search indexing the repo ships `public/robots.txt` and `public/sitemap.xml` for
-`https://serverctl.opencodex.app/`. After deploying, submit the domain in Google Search Console
-(or Bing Webmaster Tools) and verify ownership via DNS if prompted.
+The build is plain static files (`pnpm build` -> `dist/`), so it can also be served from any
+static host or CDN (for example S3 + CloudFront, Cloudflare R2, nginx) by uploading `dist/`,
+pointing DNS for `serverctl.opencodex.app` at it, and enabling TLS. Update `site` in
+`astro.config.mjs` if the domain changes, and add `base` if served from a subpath.
+
+### Indexing
+
+After the first deploy, submit `https://serverctl.opencodex.app/sitemap.xml` in Google Search
+Console and Bing Webmaster Tools, and verify domain ownership via DNS if prompted.
 
 ## Constraints
 

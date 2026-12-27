@@ -101,15 +101,27 @@ The inline `<script>` in `Hero.astro` is the only client script on the page.
 
 ## Deployment
 
-`.github/workflows/pages.yml` builds with `withastro/action@v6` (which detects pnpm from the
-committed `pnpm-lock.yaml`) and deploys with `actions/deploy-pages@v5`, with `pages: write` and
-`id-token: write` permissions. The lockfile is committed so the action can install
-deterministically. The repository must have Pages configured to use GitHub Actions as its source.
+Hosting is Cloudflare Pages with Git integration. Project settings:
+
+- Production branch: `main`
+- Framework preset: `Astro`
+- Build command: `pnpm build`
+- Build output directory: `dist`
+- Root directory: `/`
+- Build environment variables: `NODE_VERSION=22.23.4` and `PNPM_VERSION=11.22.0`
+
+The committed `pnpm-lock.yaml` pins dependencies. Astro 7 needs Node.js >= 22.23.4, which matches
+the Pages build image default, and `PNPM_VERSION` overrides the image default pnpm to the version
+that generated the lockfile. Pushes to `main` trigger production deployments; each build counts
+toward the Free plan's 500 builds/month.
 
 The site targets the custom domain `https://serverctl.opencodex.app` at the root (no `base`).
-`public/CNAME` pins that domain for GitHub Pages, `public/.nojekyll` keeps the `_astro/` asset
-directory from being processed on Pages, and `public/robots.txt` plus `public/sitemap.xml`
-declare the canonical URL for search crawlers. Other hosts (Cloudflare Pages, Netlify, Vercel,
-object storage + CDN, plain nginx) only need `pnpm build` and `dist/`; see README for the hosting
-options. If the site is served from a subpath, set `base` (and `site`) in `astro.config.mjs`;
-internal links follow `BASE_URL` automatically.
+`Base.astro` builds canonical and Open Graph URLs from `site` + `base`, and internal links follow
+`import.meta.env.BASE_URL`. `public/robots.txt` and `public/sitemap.xml` declare the canonical
+URL for search crawlers. Because `opencodex.app` is a Cloudflare zone, adding
+`serverctl.opencodex.app` under the Pages project's Custom domains creates the `CNAME` record
+(`serverctl` -> `<project>.pages.dev`) and the TLS certificate automatically.
+
+Other hosts (S3 + CloudFront, Cloudflare R2, nginx, Workers Static Assets) only need
+`pnpm build` and `dist/`; see README. If the site is served from a subpath, set `base` (and
+`site`) in `astro.config.mjs`; internal links follow `BASE_URL` automatically.

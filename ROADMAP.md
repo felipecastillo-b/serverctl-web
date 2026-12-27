@@ -13,19 +13,22 @@ Roadmap for the **website repository only**. Product features and release planni
 - [x] Install one-liner with progressive-enhancement copy button (only client JS on the page)
 - [x] Zero-third-party-request posture: system fonts, no analytics, no cookies, no badges
 - [x] `README.md`, `ARCHITECTURE.md`, `AGENTS.md`, `ROADMAP.md`, `CONTRIBUTING.md`, `LICENSE`
-- [x] GitHub Pages workflow (`withastro/action@v6` + `actions/deploy-pages@v5`)
-- [x] Configured custom domain `https://serverctl.opencodex.app` (`site`, `public/CNAME`) plus
-      `public/robots.txt` and `public/sitemap.xml` for search indexing
+- [x] Cloudflare Pages deployment settings documented (`pnpm build` -> `dist/`, Node 22.23.4,
+      pnpm 11.22.0)
+- [x] Configured custom domain `https://serverctl.opencodex.app` (`site`) plus `public/robots.txt`
+      and `public/sitemap.xml` for search indexing
 
 ## Next (maintenance and verification)
 
-- [ ] Deploy the site to `https://serverctl.opencodex.app` with DNS and HTTPS, then submit it to
-      Google Search Console / Bing Webmaster Tools for indexing
+- [ ] Connect the repository to Cloudflare Pages, add the custom domain
+      `serverctl.opencodex.app`, and submit the sitemap to Google Search Console / Bing
+      Webmaster Tools for indexing
 - [ ] Run Lighthouse against the deployed site and confirm Performance, Accessibility, Best
       Practices and SEO are all ≥ 95
 - [ ] Check the built page from 360px to 1440px+ with JavaScript disabled and enabled
 - [ ] Confirm every external docs/release link resolves after each serverctl release
-- [ ] Add a pull-request check that runs `pnpm build` (the deploy workflow only runs on `main`)
+- [ ] Add a pull-request check that runs `pnpm build` (Cloudflare Pages builds on `main` and
+      preview deployments only)
 - [ ] Decide whether to keep the version chip; if yes, keep it in sync with each release
 
 ## Release sync checklist (repeat per serverctl release)

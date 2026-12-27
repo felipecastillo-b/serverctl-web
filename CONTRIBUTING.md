@@ -39,6 +39,12 @@ versions, or claims that are not in the product docs.
 - Run `pnpm build` before opening a PR and verify the result with JS disabled and at 360px
   and 1440px widths.
 
+## Deployment
+
+Pushes to `main` build and deploy through Cloudflare Pages (`pnpm build` -> `dist/`). The custom
+domain is `https://serverctl.opencodex.app` with no `base` path. See `README.md` for the exact
+Cloudflare Pages build settings and environment variables.
+
 ## Assets
 
 Assets are supplied by the maintainer (copied from the serverctl repo's `docs/assets/`). The
