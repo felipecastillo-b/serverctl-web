@@ -35,7 +35,9 @@ Current facts embedded in the page:
 
 ## Hard constraints
 
-- Static output only: `output: 'static'`; no SSR adapter, no API routes/endpoints, no middleware
+- Static output only: `output: 'static'`; no SSR adapter, no API routes/endpoints, no middleware.
+  The Cloudflare Worker is assets-only: `wrangler.jsonc` has `assets.directory: "./dist"` and no
+  `main` Worker script.
 - `.astro` components only: no React/Vue/Svelte/Solid, no Astro integrations, no islands
 - No Tailwind/Bootstrap/UI kit; all CSS is hand-written in `src/styles/global.css` with custom
   properties
@@ -65,10 +67,11 @@ Current facts embedded in the page:
 - Styles and palette tokens: `src/styles/global.css`
 - Assets: `src/assets/` (`demo.gif`, `dashboard.png`, `processes.png`, `services.png`,
   `storage.png`, `network.png`)
-- Deployment: Cloudflare Pages Git integration (production branch `main`, build command
-  `pnpm build`, output directory `dist`, env `NODE_VERSION=22.23.4` and `PNPM_VERSION=11.22.0`);
-  config in `astro.config.mjs` (`site`, optional `base`); `public/robots.txt`,
-  `public/sitemap.xml`
+- Deployment: Cloudflare Workers Static Assets via Workers Builds. `wrangler.jsonc` is the
+  assets-only Worker config (`name` must match the Worker in Cloudflare); build command
+  `pnpm build`, deploy command `npx wrangler deploy` (default), root directory `/`; no build
+  variables required. `astro.config.mjs` holds `site` (optional `base`); `public/robots.txt` and
+  `public/sitemap.xml` handle indexing
 - Repo docs: `README.md`, `ARCHITECTURE.md`, `ROADMAP.md`, `CONTRIBUTING.md`
 
 ## Editing rules

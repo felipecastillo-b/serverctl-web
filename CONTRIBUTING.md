@@ -41,9 +41,10 @@ versions, or claims that are not in the product docs.
 
 ## Deployment
 
-Pushes to `main` build and deploy through Cloudflare Pages (`pnpm build` -> `dist/`). The custom
-domain is `https://serverctl.opencodex.app` with no `base` path. See `README.md` for the exact
-Cloudflare Pages build settings and environment variables.
+Pushes to `main` build and deploy through Cloudflare Workers Builds (`pnpm build` followed by
+`npx wrangler deploy`, using `wrangler.jsonc`). The Worker name in Cloudflare must match the
+`name` field in `wrangler.jsonc` (`serverctl-web`). The custom domain is
+`https://serverctl.opencodex.app` with no `base` path. See `README.md` for the exact settings.
 
 ## Assets
 

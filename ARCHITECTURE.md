@@ -101,27 +101,33 @@ The inline `<script>` in `Hero.astro` is the only client script on the page.
 
 ## Deployment
 
-Hosting is Cloudflare Pages with Git integration. Project settings:
+Hosting is Cloudflare Workers Static Assets via Workers Builds (Git integration). There is no
+Worker script: `wrangler.jsonc` declares the Worker name `serverctl-web`, a compatibility date,
+and `assets.directory: "./dist"` with no `main` entry point.
+
+Workers Builds settings:
 
 - Production branch: `main`
-- Framework preset: `Astro`
 - Build command: `pnpm build`
-- Build output directory: `dist`
+- Deploy command: `npx wrangler deploy` (default)
 - Root directory: `/`
-- Build environment variables: `NODE_VERSION=22.23.4` and `PNPM_VERSION=11.22.0`
+- Build variables: none required
 
-The committed `pnpm-lock.yaml` pins dependencies. Astro 7 needs Node.js >= 22.23.4, which matches
-the Pages build image default, and `PNPM_VERSION` overrides the image default pnpm to the version
-that generated the lockfile. Pushes to `main` trigger production deployments; each build counts
-toward the Free plan's 500 builds/month.
+`package.json` pins `packageManager: pnpm@11.22.0`; Workers Builds selects pnpm through Corepack,
+and the build image default Node 24 satisfies Astro 7's Node >= 22.23.4 requirement. The Worker
+name in the Cloudflare dashboard must match `name` in `wrangler.jsonc`. Pushes to `main` create
+production deployments; other branches create previews. Workers Builds Free includes 3,000 build
+minutes/month, 1 concurrent build, a 20-minute timeout and 90-day build logs. Requests to static
+assets are free and unlimited; because there is no Worker script, Workers script quotas do not
+apply.
 
 The site targets the custom domain `https://serverctl.opencodex.app` at the root (no `base`).
 `Base.astro` builds canonical and Open Graph URLs from `site` + `base`, and internal links follow
 `import.meta.env.BASE_URL`. `public/robots.txt` and `public/sitemap.xml` declare the canonical
-URL for search crawlers. Because `opencodex.app` is a Cloudflare zone, adding
-`serverctl.opencodex.app` under the Pages project's Custom domains creates the `CNAME` record
-(`serverctl` -> `<project>.pages.dev`) and the TLS certificate automatically.
+URL for search crawlers. The custom domain is added under Worker Settings -> Domains & Routes ->
+Custom domain; because `opencodex.app` is a Cloudflare zone, Cloudflare creates the DNS record
+and TLS certificate automatically.
 
-Other hosts (S3 + CloudFront, Cloudflare R2, nginx, Workers Static Assets) only need
-`pnpm build` and `dist/`; see README. If the site is served from a subpath, set `base` (and
-`site`) in `astro.config.mjs`; internal links follow `BASE_URL` automatically.
+Other hosts (Cloudflare Pages, S3 + CloudFront, Cloudflare R2, nginx) only need `pnpm build` and
+`dist/`. If the site is served from a subpath, set `base` (and `site`) in `astro.config.mjs`;
+internal links follow `BASE_URL` automatically.

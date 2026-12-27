@@ -32,6 +32,7 @@ One page, static output, no backend, no analytics, no third-party requests at lo
 
 ```text
 astro.config.mjs           site, static output
+wrangler.jsonc              Cloudflare Workers Static Assets config (assets-only)
 tsconfig.json               extends astro/tsconfigs/strict
 src/
   pages/index.astro         the single page, composing all sections
@@ -77,22 +78,35 @@ never fetches or copies them from another repository. `demo.gif` is rendered wit
 
 ## Deployment
 
-Hosting is **Cloudflare Pages** with Git integration, serving the custom domain
-`https://serverctl.opencodex.app` from the domain root.
+Hosting is **Cloudflare Workers Static Assets** (assets-only Worker, no Worker script) deployed
+through **Workers Builds** Git integration at `https://serverctl.opencodex.app`.
 
-### Cloudflare Pages settings
+### Cloudflare Workers Builds settings
 
 - **Production branch:** `main`
-- **Framework preset:** `Astro`
 - **Build command:** `pnpm build`
-- **Build output directory:** `dist`
+- **Deploy command:** `npx wrangler deploy` (Workers Builds default)
 - **Root directory:** `/`
-- **Environment variables:** `NODE_VERSION=22.23.4` and `PNPM_VERSION=11.22.0`
+- **Build variables:** none required
 
-Pushes to `main` trigger a build and deployment; each build counts toward the Free plan's 500
-builds/month. Because `opencodex.app` is a Cloudflare zone, adding
-`serverctl.opencodex.app` under the Pages project's **Custom domains** creates the `CNAME`
-record (`serverctl` -> `<project>.pages.dev`) and the TLS certificate automatically.
+`package.json` pins `packageManager: pnpm@11.22.0`, which Workers Builds selects through Corepack,
+and the build image default Node 24 satisfies Astro 7's Node >= 22.23.4 requirement. To pin Node
+explicitly, set `NODE_VERSION=22.23.4` in Build variables and secrets or add a `.node-version`
+file.
+
+`wrangler.jsonc` declares an assets-only Worker named `serverctl-web` with
+`assets.directory: "./dist"` and no `main` entry point. The `name` must match the Worker name in
+the Cloudflare dashboard; Workers Builds fails if they differ.
+
+Pushes to `main` trigger build and deployment; other branches create previews. Workers Builds
+Free includes 3,000 build minutes/month, 1 concurrent build and a 20-minute timeout. Requests to
+static assets are free and unlimited.
+
+### Custom domain
+
+In the Worker project: **Settings -> Domains & Routes -> Add -> Custom domain**, enter
+`serverctl.opencodex.app`, and save. Because `opencodex.app` is a Cloudflare zone, Cloudflare
+creates the DNS record and TLS certificate automatically; wait until the domain is active.
 
 `astro.config.mjs` sets:
 
@@ -104,16 +118,12 @@ No `base` path is set. Internal links and anchors read `import.meta.env.BASE_URL
 working if a subpath is configured later. `public/robots.txt` and `public/sitemap.xml` declare
 the canonical URL for search crawlers.
 
-Cloudflare's 2026 documentation recommends Workers Builds/Static Assets for new Git-connected
-projects; Pages remains supported and the same `dist/` deploys there with a Wrangler config
-pointing at `dist/`.
-
 ### Other static hosts
 
 The build is plain static files (`pnpm build` -> `dist/`), so it can also be served from any
-static host or CDN (for example S3 + CloudFront, Cloudflare R2, nginx) by uploading `dist/`,
-pointing DNS for `serverctl.opencodex.app` at it, and enabling TLS. Update `site` in
-`astro.config.mjs` if the domain changes, and add `base` if served from a subpath.
+static host or CDN (for example Cloudflare Pages, S3 + CloudFront, Cloudflare R2, nginx) by
+uploading `dist/`, pointing DNS for `serverctl.opencodex.app` at it, and enabling TLS. Update
+`site` in `astro.config.mjs` if the domain changes, and add `base` if served from a subpath.
 
 ### Indexing
 
