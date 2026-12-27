@@ -60,18 +60,23 @@ Current facts embedded in the page:
 
 ## Where things live
 
-- Page composition: `src/pages/index.astro` (section order is part of the brief)
-- Metadata and document shell: `src/layouts/Base.astro`
+- Page composition: `src/pages/index.astro` (section order is part of the brief) and
+  `src/pages/404.astro` (custom not-found page, built to `404.html`, `noindex`, no canonical)
+- Metadata and document shell: `src/layouts/Base.astro` (canonical, Open Graph/Twitter card with
+  `public/og-image.png`, icons and manifest, optional `canonical={null}` and `noindex`, named
+  `head` slot); `SoftwareApplication` JSON-LD lives in `src/pages/index.astro`
 - Sections: `src/components/*.astro` Header, Hero, Why, Screens, Features, Install, Compare,
   Footer; shared `InstallCommand.astro` and `CopyButton.astro`
 - Styles and palette tokens: `src/styles/global.css`
 - Assets: `src/assets/` (`demo.gif`, `dashboard.png`, `processes.png`, `services.png`,
   `storage.png`, `network.png`)
 - Deployment: Cloudflare Workers Static Assets via Workers Builds. `wrangler.jsonc` is the
-  assets-only Worker config (`name` must match the Worker in Cloudflare); build command
-  `pnpm build`, deploy command `npx wrangler deploy` (default), root directory `/`; no build
-  variables required. `astro.config.mjs` holds `site` (optional `base`); `public/robots.txt` and
-  `public/sitemap.xml` handle indexing
+  assets-only Worker config (`name` must match the Worker in Cloudflare) with
+  `assets.not_found_handling: "404-page"` serving `dist/404.html` with HTTP 404; no Worker script
+  runs. Build command `pnpm build`, deploy command `npx wrangler deploy` (default), root directory
+  `/`; no build variables required. `astro.config.mjs` holds `site` (optional `base`);
+  `public/robots.txt`, `public/sitemap.xml`, `public/og-image.png`, the icon set, and
+  `public/site.webmanifest` handle indexing and share previews
 - Repo docs: `README.md`, `ARCHITECTURE.md`, `ROADMAP.md`, `CONTRIBUTING.md`
 
 ## Editing rules

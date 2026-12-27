@@ -4,11 +4,23 @@ import '../styles/global.css';
 interface Props {
   title: string;
   description: string;
+  /** Absolute canonical URL. Pass null to omit the tag (for example on the 404 page). */
+  canonical?: string | null;
+  /** Adds `<meta name="robots" content="noindex">` for pages search engines should skip. */
+  noindex?: boolean;
 }
 
-const { title, description } = Astro.props;
+const { title, description, canonical, noindex = false } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const canonical = new URL(`${base}/`, Astro.site).toString();
+const site = Astro.site;
+if (!site) {
+  throw new Error('Set `site` in astro.config.mjs to build absolute metadata URLs.');
+}
+const canonicalUrl =
+  canonical === undefined ? new URL(`${base}/`, site).toString() : canonical;
+const ogImage = new URL(`${base}/og-image.png`, site).toString();
+const ogImageAlt =
+  'serverctl terminal dashboard with the tagline: single-host Linux server administration and monitoring in your terminal over SSH.';
 ---
 
 <!doctype html>
@@ -18,20 +30,33 @@ const canonical = new URL(`${base}/`, Astro.site).toString();
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+    {noindex && <meta name="robots" content="noindex" />}
     <meta name="generator" content={Astro.generator} />
     <meta name="color-scheme" content="dark light" />
     <meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)" />
     <meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)" />
+    <link rel="icon" href={`${base}/favicon.ico`} sizes="any" />
     <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
+    <link rel="icon" type="image/png" sizes="32x32" href={`${base}/favicon-32x32.png`} />
+    <link rel="apple-touch-icon" sizes="180x180" href={`${base}/apple-touch-icon.png`} />
+    <link rel="manifest" href={`${base}/site.webmanifest`} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="serverctl" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
-    <meta name="twitter:card" content="summary" />
+    {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={ogImageAlt} />
+    <slot name="head" />
   </head>
   <body>
     <slot />

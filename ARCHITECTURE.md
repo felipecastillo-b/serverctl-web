@@ -6,10 +6,11 @@ database, API, or client framework. `pnpm build` emits plain files to `dist/`.
 ## Build and runtime model
 
 ```text
-src/pages/index.astro + components + global.css + src/assets/*
+src/pages/index.astro + src/pages/404.astro + components + global.css + src/assets/*
         │  astro build (static output)
         ▼
-dist/index.html + hashed assets (_astro/*.css, *.webp, demo.gif) + favicon.svg
+dist/index.html + dist/404.html + hashed assets (_astro/*.css, *.webp, demo.gif)
++ favicon.svg + icon set + og-image.png + site.webmanifest
 ```
 
 - Rendering happens entirely at build time; the browser receives static HTML and CSS.
@@ -34,6 +35,12 @@ dist/index.html + hashed assets (_astro/*.css, *.webp, demo.gif) + favicon.svg
 | `Compare.astro` | What it is not | Two-column honest comparison plus link to `docs/comparison.md`. |
 | `Footer.astro` | Footer | GitHub, Releases, Roadmap, Security, License links; `MIT © Felipe Castillo`. |
 
+`src/pages/404.astro` is not part of the landing-page composition. It renders `Base.astro` with
+`canonical={null}` and `noindex`, plus `Header`, `Footer`, a link back to the landing page and a
+link to the docs. `astro build` emits it as `dist/404.html`, and
+`assets.not_found_handling: "404-page"` in `wrangler.jsonc` makes Cloudflare serve it with an
+HTTP 404 status for unknown paths; `astro preview` serves the same `404.html` locally.
+
 Shared components:
 
 - `InstallCommand.astro` renders the monospace command block and `CopyButton`; the code element
@@ -42,9 +49,11 @@ Shared components:
 - `CopyButton.astro` renders a `<button>` with the `hidden` attribute, a `data-copy` target id,
   a changing label, and a visually hidden context word. It is revealed by the script only when
   JavaScript runs; without JavaScript the command remains visible and selectable.
-- `Base.astro` owns the document shell and metadata: title, description, canonical, Open Graph /
-  Twitter text metadata, `color-scheme`, dark/light `theme-color`, and the favicon link. It has no
-  `og:image` because no stable social preview asset exists in this repo.
+- `Base.astro` owns the document shell and metadata: title, description, optional canonical
+  (`canonical={null}` omits it), optional `noindex`, Open Graph / Twitter metadata with the
+  1200x630 `og-image.png` and `summary_large_image`, `color-scheme`, dark/light `theme-color`,
+  icon links, the manifest, and a named `head` slot. `index.astro` passes the
+  `SoftwareApplication` JSON-LD script through the `head` slot.
 
 ## Styling
 
@@ -103,7 +112,8 @@ The inline `<script>` in `Hero.astro` is the only client script on the page.
 
 Hosting is Cloudflare Workers Static Assets via Workers Builds (Git integration). There is no
 Worker script: `wrangler.jsonc` declares the Worker name `serverctl-web`, a compatibility date,
-and `assets.directory: "./dist"` with no `main` entry point.
+`assets.directory: "./dist"`, `assets.not_found_handling: "404-page"` (serves the nearest
+`404.html` with HTTP 404 for unmatched paths), and no `main` entry point.
 
 Workers Builds settings:
 
@@ -129,5 +139,6 @@ Custom domain; because `opencodex.app` is a Cloudflare zone, Cloudflare creates 
 and TLS certificate automatically.
 
 Other hosts (Cloudflare Pages, S3 + CloudFront, Cloudflare R2, nginx) only need `pnpm build` and
-`dist/`. If the site is served from a subpath, set `base` (and `site`) in `astro.config.mjs`;
-internal links follow `BASE_URL` automatically.
+`dist/`, mapping unknown paths to `404.html` where the host does not do so automatically. If the
+site is served from a subpath, set `base` (and `site`) in `astro.config.mjs`; internal links
+follow `BASE_URL` automatically.

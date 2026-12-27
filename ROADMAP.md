@@ -20,15 +20,34 @@ Roadmap for the **website repository only**. Product features and release planni
 
 ## Next (maintenance and verification)
 
-- [ ] Connect the repository to Cloudflare Workers Builds (Worker `serverctl-web`), add the
-      custom domain `serverctl.opencodex.app`, and submit the sitemap to Google Search Console /
-      Bing Webmaster Tools for indexing
+- [ ] Connect the repository to Cloudflare Workers Builds (Worker `serverctl-web`) and add the
+      custom domain `serverctl.opencodex.app`
 - [ ] Run Lighthouse against the deployed site and confirm Performance, Accessibility, Best
       Practices and SEO are all ≥ 95
 - [ ] Check the built page from 360px to 1440px+ with JavaScript disabled and enabled
 - [ ] Confirm every external docs/release link resolves after each serverctl release
 - [ ] Add a pull-request check that runs `pnpm build` (Workers Builds handles `main` and previews)
 - [ ] Decide whether to keep the version chip; if yes, keep it in sync with each release
+
+## SEO and indexing
+
+- [x] Add a custom 404 page: `src/pages/404.astro` builds to `dist/404.html` with `noindex`,
+      links back to home/docs/GitHub, and no root canonical (`Base.astro` hardcodes canonical to
+      `/`); set `assets.not_found_handling: "404-page"` in `wrangler.jsonc` so Cloudflare serves
+      it with HTTP 404
+- [x] Add a social share image: 1200x630 PNG in `public/` with absolute `og:image` /
+      `twitter:image` URLs (width, height, alt) and `twitter:card` set to `summary_large_image`
+- [x] Add JSON-LD `SoftwareApplication` structured data: name, description, url, license,
+      operatingSystem Linux, applicationCategory, offers (free), downloadUrl, sameAs repo, author
+- [x] Add icon fallbacks: `favicon.ico`/PNG and `apple-touch-icon` 180x180 (optional
+      `site.webmanifest`)
+- [ ] Verify the domain in Google Search Console and Bing Webmaster Tools and submit
+      `sitemap.xml` (Bing can import from Google Search Console); no analytics required for
+      indexing
+- [ ] Validate after deploy: Rich Results Test, PageSpeed Insights, request indexing via Search
+      Console URL Inspection, unknown URL returns 404, `robots.txt` and `sitemap.xml` return 200
+- [ ] Optional: `og:locale` `en_US`; if more pages are added, per-page canonical/OG in
+      `Base.astro` and manual `sitemap.xml` updates (no Astro integrations)
 
 ## Release sync checklist (repeat per serverctl release)
 

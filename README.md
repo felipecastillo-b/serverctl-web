@@ -35,8 +35,9 @@ astro.config.mjs           site, static output
 wrangler.jsonc              Cloudflare Workers Static Assets config (assets-only)
 tsconfig.json               extends astro/tsconfigs/strict
 src/
-  pages/index.astro         the single page, composing all sections
-  layouts/Base.astro        <head> metadata: title, description, canonical, Open Graph, favicon
+  pages/index.astro         the landing page, composing all sections and SoftwareApplication JSON-LD
+  pages/404.astro           custom not-found page (noindex, no canonical)
+  layouts/Base.astro        <head> metadata: title, description, canonical, Open Graph, Twitter card, icons
   components/
     Header.astro            wordmark, nav, version chip
     Hero.astro              headline, tagline, install command, CTAs, demo visual, copy script
@@ -50,7 +51,15 @@ src/
     CopyButton.astro        progressive-enhancement copy button
   styles/global.css         all styles and palette custom properties
   assets/                   demo.gif and the five PNG screenshots
-public/favicon.svg          terminal-prompt favicon
+public/favicon.svg          terminal-prompt favicon (vector source)
+public/favicon.ico          raster favicon fallback (16/32/48)
+public/favicon-32x32.png    PNG favicon fallback
+public/apple-touch-icon.png 180x180 touch icon
+public/icon-192.png         manifest icon (any)
+public/icon-512.png         manifest icon (any)
+public/icon-512-maskable.png maskable manifest icon
+public/site.webmanifest     icon manifest
+public/og-image.png         1200x630 social share image
 public/robots.txt           search indexing rules + sitemap URL
 public/sitemap.xml          single-page sitemap
 ```
@@ -95,8 +104,9 @@ explicitly, set `NODE_VERSION=22.23.4` in Build variables and secrets or add a `
 file.
 
 `wrangler.jsonc` declares an assets-only Worker named `serverctl-web` with
-`assets.directory: "./dist"` and no `main` entry point. The `name` must match the Worker name in
-the Cloudflare dashboard; Workers Builds fails if they differ.
+`assets.directory: "./dist"`, `assets.not_found_handling: "404-page"` (serves `dist/404.html`
+with HTTP 404 for unknown paths), and no `main` entry point. The `name` must match the Worker
+name in the Cloudflare dashboard; Workers Builds fails if they differ.
 
 Pushes to `main` trigger build and deployment; other branches create previews. Workers Builds
 Free includes 3,000 build minutes/month, 1 concurrent build and a 20-minute timeout. Requests to

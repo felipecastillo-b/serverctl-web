@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<Base
+  title="404 — Page not found | serverctl"
+  description="The requested page does not exist. Return to the serverctl landing page or read the documentation on GitHub."
+  canonical={null}
+  noindex
+>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <Header />
+  <main id="main" class="not-found">
+    <div class="container">
+      <p class="section-kicker">Error 404</p>
+      <h1>Page not found.</h1>
+      <p class="not-found-summary">
+        The requested path does not exist on this site. It may have moved, or the link may be
+        wrong.
+      </p>
+      <div class="hero-actions">
+        <a class="button button-primary" href={`${base}/`}>Back to home</a>
+        <a
+          class="button button-secondary"
+          href="https://github.com/felipecastillo-b/serverctl/tree/main/docs"
+        >
+          Read the docs
+        </a>
+      </div>
+    </div>
+  </main>
+  <Footer />
+</Base>

@@ -18,7 +18,10 @@ Requires Node.js >= 22.23.4 (Astro 7) and pnpm.
 ## What to change where
 
 - Section copy: `src/components/*.astro` (see `ARCHITECTURE.md` for the component map)
-- Metadata: `src/layouts/Base.astro`
+- Metadata and structured data: `src/layouts/Base.astro`, `src/pages/index.astro`
+- 404 page: `src/pages/404.astro`
+- Social image, icons, manifest: `public/og-image.png`, `public/favicon.*`,
+  `public/*icon*.png`, `public/site.webmanifest`
 - Styles/tokens: `src/styles/global.css`
 - Screenshots and demo: `src/assets/`
 
@@ -29,9 +32,9 @@ versions, or claims that are not in the product docs.
 
 ## Pull requests
 
-- Keep the site a single static page with the existing constraints: `.astro` components only,
-  hand-written CSS, system fonts, no integrations/frameworks, no analytics/cookies/third-party
-  requests.
+- Keep the site a static, single-page landing site (plus the custom 404 page) with the existing
+  constraints: `.astro` components only, hand-written CSS, system fonts, no
+  integrations/frameworks, no analytics/cookies/third-party requests.
 - The only client JavaScript allowed is the copy-button script in `Hero.astro`.
 - Keep internal links and anchors working via `import.meta.env.BASE_URL` (currently no `base`,
   served from the custom domain root).
@@ -43,7 +46,9 @@ versions, or claims that are not in the product docs.
 
 Pushes to `main` build and deploy through Cloudflare Workers Builds (`pnpm build` followed by
 `npx wrangler deploy`, using `wrangler.jsonc`). The Worker name in Cloudflare must match the
-`name` field in `wrangler.jsonc` (`serverctl-web`). The custom domain is
+`name` field in `wrangler.jsonc` (`serverctl-web`). `wrangler.jsonc` keeps the Worker assets-only
+(no `main` script) and sets `assets.not_found_handling: "404-page"`, so Cloudflare serves
+`dist/404.html` with HTTP 404 for unknown paths. The custom domain is
 `https://serverctl.opencodex.app` with no `base` path. See `README.md` for the exact settings.
 
 ## Assets
