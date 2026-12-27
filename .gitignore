@@ -1,0 +1,21 @@
+# build output
+dist/
+
+# generated types
+.astro/
+
+# dependencies
+node_modules/
+
+# logs
+pnpm-debug.log*
+
+# environment
+.env
+.env.*
+
+# macOS
+.DS_Store
+
+# local tooling
+.atl/

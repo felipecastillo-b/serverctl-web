@@ -1,0 +1,58 @@
+---
+import InstallCommand from './InstallCommand.astro';
+---
+
+<section class="section section-alt" id="install" aria-labelledby="install-title">
+  <div class="container">
+    <header class="section-head">
+      <p class="section-kicker">Install</p>
+      <h2 id="install-title">One line, one binary.</h2>
+    </header>
+    <InstallCommand id="install-command-section" />
+    <p class="requirements">
+      Requires Linux with systemd and glibc 2.34+; musl/Alpine is unsupported. Arch Linux is the
+      verified platform. Debian/Ubuntu and Fedora/RHEL package counts are fixture-tested. Containers
+      are optional.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <caption class="sr-only">Other install methods</caption>
+        <thead>
+          <tr>
+            <th scope="col">Method</th>
+            <th scope="col">Details</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Manual tarball (amd64/arm64)</th>
+            <td>
+              Download from <a href="https://github.com/felipecastillo-b/serverctl/releases">Releases</a>,
+              then verify with <code>sha256sum -c checksums.txt</code>.
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">.deb / .rpm</th>
+            <td>Release assets not apt/dnf repositories.</td>
+          </tr>
+          <tr>
+            <th scope="row">Build from source</th>
+            <td>Go 1.26.12+ and systemd headers.</td>
+          </tr>
+          <tr>
+            <th scope="row">AUR</th>
+            <td>Not published.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="section-note">
+      Full instructions:
+      <a
+        href="https://github.com/felipecastillo-b/serverctl/blob/main/docs/installation.md"
+      >
+        docs/installation.md
+      </a>
+    </p>
+  </div>
+</section>

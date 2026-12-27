@@ -1,0 +1,75 @@
+---
+import { Image } from 'astro:assets';
+import dashboard from '../assets/dashboard.png';
+import network from '../assets/network.png';
+import processes from '../assets/processes.png';
+import services from '../assets/services.png';
+import storage from '../assets/storage.png';
+
+const screens = [
+  {
+    src: dashboard,
+    title: 'Dashboard',
+    caption: 'attention panel, CPU, memory, load, hardware and sensors',
+    alt: 'Dashboard: attention panel, CPU, memory, load, hardware and sensors',
+    featured: true,
+  },
+  {
+    src: processes,
+    title: 'Processes',
+    caption: 'sortable table with filtering and signals',
+    alt: 'Processes: sortable table with filtering and signals',
+  },
+  {
+    src: services,
+    title: 'Services',
+    caption: 'systemd units with state and health summary',
+    alt: 'Services: systemd units with state and health summary',
+  },
+  {
+    src: storage,
+    title: 'Storage',
+    caption: 'mounts, filesystems and threshold-colored usage',
+    alt: 'Storage: mounts, filesystems and threshold-colored usage',
+  },
+  {
+    src: network,
+    title: 'Network',
+    caption: 'interfaces, ports and connections with a view switcher',
+    alt: 'Network: interfaces, ports and connections with a view switcher',
+  },
+];
+---
+
+<section class="section section-alt" id="screens" aria-labelledby="screens-title">
+  <div class="container">
+    <header class="section-head">
+      <p class="section-kicker">Screens</p>
+      <h2 id="screens-title">Five views from the TUI.</h2>
+      <p>Dashboard, processes, services, storage and network as screenshots of the running TUI.</p>
+    </header>
+    <div class="screens-grid">
+      {
+        screens.map((screen) => (
+          <figure class="screen-card">
+            <Image
+              src={screen.src}
+              alt={screen.alt}
+              widths={screen.featured ? [640, 1080] : [480, 760]}
+              sizes={
+                screen.featured
+                  ? '(max-width: 720px) calc(100vw - 2.5rem), 1060px'
+                  : '(max-width: 720px) calc(100vw - 2.5rem), 520px'
+              }
+              loading="lazy"
+              decoding="async"
+            />
+            <figcaption>
+              <span class="screen-title">{screen.title}:</span> {screen.caption}
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+  </div>
+</section>

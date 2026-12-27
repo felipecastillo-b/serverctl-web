@@ -1,0 +1,74 @@
+---
+const groups = [
+  {
+    title: 'Monitoring',
+    items: [
+      'Host identity in the header.',
+      'Dashboard attention panel: failed units, filesystems at or above 85%, load over core capacity and recent failed SSH attempts.',
+      'Process list with sort, filter, signals and drill-down.',
+      'CPU, memory and load overview; hardware sensors via hwmon.',
+    ],
+  },
+  {
+    title: 'Services & journal',
+    items: [
+      'systemd services: start, stop and restart via D-Bus.',
+      'Journal log viewer with drill-down.',
+    ],
+  },
+  {
+    title: 'Storage, network, packages & containers',
+    items: [
+      'Storage, network (interfaces, traffic, ports, connections), installed package count, users and sessions, SSH login attempt audit.',
+      'Containers via local Docker or Podman socket (optional).',
+    ],
+  },
+  {
+    title: 'Safety & diagnostics',
+    items: [
+      'Read-only by default; every mutation whitelisted, confirmed in a modal, polkit-gated and audited locally.',
+      'No sudo, no daemon, no password handling.',
+      '<code>--demo</code> mode: deterministic curated fixtures, simulated actions, no system or audit access.',
+      '<code>serverctl doctor</code>: read-only PASS/WARN/FAIL first-run diagnostics.',
+    ],
+  },
+  {
+    title: 'Themes & accessibility',
+    items: [
+      '9 themes: dark, light, dracula, nord, gruvbox, catppuccin, solarized, tokyo-night, high-contrast.',
+      '<code>NO_COLOR</code> support.',
+    ],
+  },
+  {
+    title: 'Keyboard & clipboard',
+    items: [
+      'Command palette with <code>ctrl+p</code>.',
+      'Screen stack with detail views.',
+      'Copy any detail, log entry or table row with <code>y</code>: OSC52 by default, opt-in local clipboard fallback.',
+    ],
+  },
+];
+---
+
+<section class="section" id="features" aria-labelledby="features-title">
+  <div class="container">
+    <header class="section-head">
+      <p class="section-kicker">Features</p>
+      <h2 id="features-title">What is in the binary.</h2>
+    </header>
+    <div class="features-grid">
+      {
+        groups.map((group) => (
+          <div class="feature-group">
+            <h3>{group.title}</h3>
+            <ul>
+              {group.items.map((item) => (
+                <li set:html={item} />
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>

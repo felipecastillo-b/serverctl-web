@@ -1,0 +1,28 @@
+---
+const links = [
+  { href: 'https://github.com/felipecastillo-b/serverctl', label: 'GitHub' },
+  { href: 'https://github.com/felipecastillo-b/serverctl/releases', label: 'Releases' },
+  { href: 'https://github.com/felipecastillo-b/serverctl/blob/main/ROADMAP.md', label: 'Roadmap' },
+  { href: 'https://github.com/felipecastillo-b/serverctl/blob/main/SECURITY.md', label: 'Security' },
+  { href: 'https://github.com/felipecastillo-b/serverctl/blob/main/LICENSE', label: 'License' },
+];
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-brand">
+      <span class="footer-name">serverctl</span> — MIT © Felipe Castillo
+    </p>
+    <nav aria-label="Footer">
+      <ul class="footer-links">
+        {
+          links.map((link) => (
+            <li>
+              <a href={link.href}>{link.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</footer>

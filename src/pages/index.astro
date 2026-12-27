@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import Compare from '../components/Compare.astro';
+import Features from '../components/Features.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Install from '../components/Install.astro';
+import Screens from '../components/Screens.astro';
+import Why from '../components/Why.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const title = 'serverctl Single-host Linux server administration in your terminal';
+const description =
+  'One SSH session, one binary: dashboard, processes, services and journal, storage, network, packages, sessions and containers. Read-only by default, with every mutation whitelisted, confirmed, polkit-gated and audited.';
+---
+
+<Base title={title} description={description}>
+  <a class="skip-link" href={`${base}/#main`}>Skip to content</a>
+  <Header />
+  <main id="main">
+    <Hero />
+    <Why />
+    <Screens />
+    <Features />
+    <Install />
+    <Compare />
+  </main>
+  <Footer />
+</Base>

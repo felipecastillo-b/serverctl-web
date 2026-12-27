@@ -1,0 +1,42 @@
+---
+const cards = [
+  {
+    title: 'One screen for the daily triage loop',
+    body: 'Dashboard, processes, services and journal, storage, network, packages, sessions and containers | htop, systemctl and journalctl in one keyboard-driven screen.',
+  },
+  {
+    title: 'Read-only first, guarded actions',
+    body: 'Read-only by default, with every mutation whitelisted, confirmed in a modal, polkit-gated and audited. No sudo, no daemon, no password handling.',
+  },
+  {
+    title: 'Terminal-native over SSH',
+    body: 'One binary inside your SSH session. No browser, no daemon, no remote API.',
+  },
+  {
+    title: 'Safe to explore',
+    body: '<code>--demo</code> runs deterministic curated fixtures with simulated actions and no system or audit access. <code>serverctl doctor</code> runs read-only PASS/WARN/FAIL first-run diagnostics.',
+  },
+];
+---
+
+<section class="section" id="why" aria-labelledby="why-title">
+  <div class="container">
+    <header class="section-head">
+      <p class="section-kicker">Why serverctl</p>
+      <h2 id="why-title">Built for the host you are SSH'd into.</h2>
+    </header>
+    <div class="card-grid">
+      {
+        cards.map((card, index) => (
+          <article class="card">
+            <span class="card-index" aria-hidden="true">
+              0{index + 1}
+            </span>
+            <h3>{card.title}</h3>
+            <p set:html={card.body} />
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

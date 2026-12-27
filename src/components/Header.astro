@@ -1,0 +1,32 @@
+---
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+const links = [
+  { href: `${base}/#features`, label: 'Features' },
+  { href: `${base}/#screens`, label: 'Screens' },
+  { href: `${base}/#install`, label: 'Install' },
+  { href: 'https://github.com/felipecastillo-b/serverctl/tree/main/docs', label: 'Docs' },
+  { href: 'https://github.com/felipecastillo-b/serverctl', label: 'GitHub' },
+];
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="wordmark" href={`${base}/`} aria-label="serverctl home">
+      <span class="wordmark-prompt" aria-hidden="true">$</span>
+      serverctl<span class="wordmark-cursor" aria-hidden="true"></span>
+    </a>
+    <nav aria-label="Primary">
+      <ul class="nav-list">
+        {
+          links.map((link) => (
+            <li>
+              <a href={link.href}>{link.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <span class="version-chip">v0.24.0</span>
+  </div>
+</header>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://serverctl.opencodex.app/sitemap.xml

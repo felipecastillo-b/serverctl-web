@@ -1,0 +1,18 @@
+---
+import CopyButton from './CopyButton.astro';
+
+interface Props {
+  id: string;
+}
+
+const { id } = Astro.props;
+const command =
+  'curl -fsSL https://raw.githubusercontent.com/felipecastillo-b/serverctl/main/install.sh | sh';
+---
+
+<div class="install-command">
+  <span class="install-command-prompt" aria-hidden="true">$</span>
+  <code id={id}>{command}</code>
+  <CopyButton targetId={id} />
+  <span class="sr-only" role="status" aria-live="polite" data-copy-status></span>
+</div>

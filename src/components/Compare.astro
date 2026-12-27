@@ -1,0 +1,47 @@
+---
+const chooseServerctl = [
+  'You manage one Linux host at a time over SSH.',
+  'You want htop, systemctl and journalctl in one keyboard-driven screen.',
+  'You want read-only defaults with mutations that are whitelisted, confirmed, polkit-gated and audited.',
+  'You want the terminal as the only client: no browser, no daemon.',
+];
+
+const chooseElse = [
+  'You need a multi-host or fleet manager.',
+  'You need a metrics database.',
+  'You want a web UI or remote API.',
+  'You need a package manager or a systemd unit editor.',
+  'You want btop, Glances or Cockpit, serverctl is not a replacement for them.',
+];
+---
+
+<section class="section" id="compare" aria-labelledby="compare-title">
+  <div class="container">
+    <header class="section-head">
+      <p class="section-kicker">What it is not</p>
+      <h2 id="compare-title">A focused tool for one host.</h2>
+    </header>
+    <div class="compare-grid">
+      <div class="compare-col">
+        <h3>Choose serverctl if…</h3>
+        <ul>
+          {chooseServerctl.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+      <div class="compare-col">
+        <h3>Choose something else if…</h3>
+        <ul>
+          {chooseElse.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+    </div>
+    <p class="section-note">
+      Read the full comparison:
+      <a
+        href="https://github.com/felipecastillo-b/serverctl/blob/main/docs/comparison.md"
+      >
+        docs/comparison.md
+      </a>
+    </p>
+  </div>
+</section>
