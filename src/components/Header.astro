@@ -13,7 +13,21 @@ const links = [
 <header class="site-header">
   <div class="container header-inner">
     <a class="wordmark" href={`${base}/`} aria-label="serverctl home">
-      <span class="wordmark-prompt" aria-hidden="true">$</span>
+      <svg
+        class="wordmark-mark"
+        viewBox="0 0 64 64"
+        width="27"
+        height="27"
+        aria-hidden="true"
+        focusable="false"
+        fill="none"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        stroke-width="6"
+      >
+        <path class="mark-chevron" d="M16 20l12 12-12 12" />
+        <path class="mark-cursor" d="M34 44h16" />
+      </svg>
       serverctl<span class="wordmark-cursor" aria-hidden="true"></span>
     </a>
     <nav aria-label="Primary">

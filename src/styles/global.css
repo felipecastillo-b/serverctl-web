@@ -81,7 +81,9 @@ code { font-family: var(--font-mono); font-size: 0.9em; }
   margin-right: auto; color: var(--fg); font-family: var(--font-mono);
   font-size: 1.125rem; font-weight: 700; text-decoration: none;
 }
-.wordmark-prompt { color: var(--success); }
+.wordmark-mark { flex: none; width: 1.5em; height: 1.5em; }
+.wordmark-mark .mark-chevron { stroke: var(--primary); }
+.wordmark-mark .mark-cursor { stroke: var(--accent); }
 .wordmark-cursor { display: inline-block; width: 0.5ch; height: 1.05em; background: var(--primary); }
 @media (prefers-reduced-motion: no-preference) {
   .wordmark-cursor { animation: blink 1.2s steps(1) infinite; }
