@@ -38,7 +38,8 @@ versions, or claims that are not in the product docs.
 - The only client JavaScript allowed is the copy-button script in `Hero.astro`.
 - Keep internal links and anchors working via `import.meta.env.BASE_URL` (currently no `base`,
   served from the custom domain root).
-- Include alt text and dimensions for any image change; keep the reduced-motion fallback.
+- Include alt text/aria labels and dimensions for any media change; keep the reduced-motion
+  fallback.
 - Run `pnpm build` before opening a PR and verify the result with JS disabled and at 360px
   and 1440px widths.
 

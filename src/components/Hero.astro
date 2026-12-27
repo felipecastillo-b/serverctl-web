@@ -1,13 +1,16 @@
 ---
 import { getImage } from 'astro:assets';
 import dashboard from '../assets/dashboard.png';
-import demoGif from '../assets/demo.gif';
+import demoVideo from '../assets/demo.mp4';
 import InstallCommand from './InstallCommand.astro';
 
-const reducedMotionImage = await getImage({
+const demoLabel =
+  'serverctl demo: attention panel, guarded service restart, journal and detail copy';
+
+const dashboardImage = await getImage({
   src: dashboard,
   format: 'webp',
-  width: dashboard.width,
+  width: 960,
 });
 ---
 
@@ -41,24 +44,29 @@ const reducedMotionImage = await getImage({
         <span class="terminal-dots"><span></span><span></span><span></span></span>
         <span>serverctl --demo</span>
       </div>
-      <picture>
-        <source
-          media="(prefers-reduced-motion: reduce)"
-          srcset={reducedMotionImage.src}
-          type="image/webp"
-          width={reducedMotionImage.attributes.width}
-          height={reducedMotionImage.attributes.height}
-        />
-        <img
-          src={demoGif.src}
-          width={demoGif.width}
-          height={demoGif.height}
-          alt="serverctl demo: attention panel, guarded service restart, journal and detail copy"
-          loading="eager"
-          fetchpriority="high"
-          decoding="async"
-        />
-      </picture>
+      <video
+        class="hero-demo"
+        autoplay
+        loop
+        muted
+        playsinline
+        preload="metadata"
+        poster={dashboardImage.src}
+        width={dashboardImage.attributes.width}
+        height={dashboardImage.attributes.height}
+        aria-label={demoLabel}
+      >
+        <source src={demoVideo} type="video/mp4" />
+      </video>
+      <img
+        class="hero-static"
+        src={dashboardImage.src}
+        width={dashboardImage.attributes.width}
+        height={dashboardImage.attributes.height}
+        alt={demoLabel}
+        loading="lazy"
+        decoding="async"
+      />
     </figure>
     <p class="hero-meta">v0.24.0 · MIT · Linux amd64/arm64</p>
   </div>

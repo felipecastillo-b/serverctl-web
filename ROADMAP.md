@@ -8,7 +8,8 @@ Roadmap for the **website repository only**. Product features and release planni
 - [x] Standalone Astro project at the repository root with static output and no adapter
 - [x] Single landing page: Header, Hero, Why, Screens, Features, Install, Compare, Footer
 - [x] Dark TUI palette as CSS custom properties, plus a light theme via `prefers-color-scheme`
-- [x] Hero demo GIF with `prefers-reduced-motion` fallback to an optimized `dashboard.png`
+- [x] Hero demo video (H.264 MP4) with WebP poster and `prefers-reduced-motion` fallback to an
+      optimized `dashboard.png`
 - [x] Five-screenshot gallery rendered through `astro:assets` with visible captions and alt text
 - [x] Install one-liner with progressive-enhancement copy button (only client JS on the page)
 - [x] Zero-third-party-request posture: system fonts, no analytics, no cookies, no badges
@@ -41,11 +42,15 @@ Roadmap for the **website repository only**. Product features and release planni
       operatingSystem Linux, applicationCategory, offers (free), downloadUrl, sameAs repo, author
 - [x] Add icon fallbacks: `favicon.ico`/PNG and `apple-touch-icon` 180x180 (optional
       `site.webmanifest`)
-- [ ] Verify the domain in Google Search Console and Bing Webmaster Tools and submit
+- [x] Verify the domain in Google Search Console and Bing Webmaster Tools and submit
       `sitemap.xml` (Bing can import from Google Search Console); no analytics required for
       indexing
 - [ ] Validate after deploy: Rich Results Test, PageSpeed Insights, request indexing via Search
       Console URL Inspection, unknown URL returns 404, `robots.txt` and `sitemap.xml` return 200
+      (2026-12-27: live 404/robots/sitemap/assets OK; Schema Markup Validator 0 errors; hero
+      `demo.gif` replaced by a 960x578 MP4 + WebP poster, page weight 1,407 KiB -> 502 KiB, local
+      Lighthouse desktop 96 / mobile 84-94 with 100s elsewhere; re-run live PageSpeed Insights;
+      pending Search Console request indexing)
 - [ ] Optional: `og:locale` `en_US`; if more pages are added, per-page canonical/OG in
       `Base.astro` and manual `sitemap.xml` updates (no Astro integrations)
 

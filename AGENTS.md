@@ -52,8 +52,9 @@ Current facts embedded in the page:
   `base`), so base is empty. Docs, releases, GitHub, and source links are absolute serverctl
   GitHub URLs.
 - Every image needs alt text and explicit dimensions. PNGs use `astro:assets` `<Image>` (or
-  `getImage` for the reduced-motion `<picture>` source); `demo.gif` uses a plain `<img>` with
-  imported `src`/`width`/`height`. Keep `prefers-reduced-motion` fallback intact.
+  `getImage` for the poster and reduced-motion WebP); the hero demo is an MP4 in a `<video>`
+  (`autoplay loop muted playsinline`) with the dashboard WebP as poster. Keep the
+  `prefers-reduced-motion` static-image fallback intact.
 - Respect `prefers-reduced-motion` and `prefers-color-scheme`; keep WCAG AA contrast, visible
   focus rings, semantic landmarks, and 44px touch targets.
 - Do not commit `dist/`, `node_modules/`, or `.astro/` (gitignored).
@@ -68,7 +69,7 @@ Current facts embedded in the page:
 - Sections: `src/components/*.astro` Header, Hero, Why, Screens, Features, Install, Compare,
   Footer; shared `InstallCommand.astro` and `CopyButton.astro`
 - Styles and palette tokens: `src/styles/global.css`
-- Assets: `src/assets/` (`demo.gif`, `dashboard.png`, `processes.png`, `services.png`,
+- Assets: `src/assets/` (`demo.mp4`, `dashboard.png`, `processes.png`, `services.png`,
   `storage.png`, `network.png`)
 - Deployment: Cloudflare Workers Static Assets via Workers Builds. `wrangler.jsonc` is the
   assets-only Worker config (`name` must match the Worker in Cloudflare) with
@@ -100,9 +101,10 @@ Current facts embedded in the page:
 
 1. Update the version chip in `src/components/Header.astro` and the hero meta line in
    `src/components/Hero.astro`; keep `package.json` version in step.
-2. Replace `src/assets/*` screenshots when the product screens change. Keep file names, alt
-   captions, and dimensions coherent. `demo.gif` and PNGs are 1266×762; new assets must preserve
-   the aspect ratio or the component `widths`/`sizes` assumptions.
+2. Replace `src/assets/*` screenshots and the hero demo when the product screens change. Keep
+   file names, alt captions, and dimensions coherent. PNGs are 1266×762; `demo.mp4` is H.264
+   960×578 encoded from the 1266×762 animated demo capture (same aspect ratio). Keep the aspect
+   ratio or the component `widths`/`sizes` assumptions consistent.
 3. Re-check feature bullets (`Features.astro`, `Why.astro`), install methods/requirements
    (`Install.astro`), and comparison claims (`Compare.astro`) against the serverctl README/docs.
 4. Verify the install one-liner still matches the serverctl README exactly.
@@ -114,5 +116,5 @@ Current facts embedded in the page:
 - The built `index.html` and CSS contain no third-party requests and no unexpected JS
 - Copy button hidden without JS, visible and functional with JS; install command is selectable
 - No horizontal scroll at 360px or 1440px; screenshots have alt text and intrinsic dimensions
-- `prefers-reduced-motion` swaps the hero GIF for the static dashboard image
+- `prefers-reduced-motion` swaps the hero video for the static dashboard image
 - Lighthouse targets: ≥ 95 on Performance, Accessibility, Best Practices, and SEO

@@ -50,7 +50,7 @@ src/
     InstallCommand.astro    command block + copy button
     CopyButton.astro        progressive-enhancement copy button
   styles/global.css         all styles and palette custom properties
-  assets/                   demo.gif and the five PNG screenshots
+  assets/                   demo.mp4 and the five PNG screenshots
 public/favicon.svg          terminal-prompt favicon (vector source)
 public/favicon.ico          raster favicon fallback (16/32/48)
 public/favicon-32x32.png    PNG favicon fallback
@@ -80,10 +80,12 @@ See [AGENTS.md](AGENTS.md) for editing rules and the release-sync checklist.
 
 ## Assets
 
-Screenshots and the animated demo live in `src/assets/` and are supplied by the maintainer from
-the serverctl repo's `docs/assets/`. The build imports them through Astro's asset pipeline; it
-never fetches or copies them from another repository. `demo.gif` is rendered with a plain `<img>`
-(GIFs are not optimized by Astro); the PNGs use `astro:assets` `<Image>` / `getImage`.
+Screenshots and the hero demo live in `src/assets/` and are supplied by the maintainer from the
+serverctl repo's `docs/assets/`. The build imports them through Astro's asset pipeline; it never
+fetches or copies them from another repository. `demo.mp4` (H.264, 960×578, encoded from the
+animated demo capture) is rendered with a `<video autoplay loop muted playsinline>` and a WebP
+poster generated from `dashboard.png`; under `prefers-reduced-motion` the static dashboard WebP
+is shown instead. The PNGs use `astro:assets` `<Image>` / `getImage`.
 
 ## Deployment
 
@@ -146,7 +148,7 @@ Console and Bing Webmaster Tools, and verify domain ownership via DNS if prompte
 - No external fonts or badge images; system fonts and plain text chips only
 - No client framework, islands, or Astro integrations; the only script is the copy button
 - Static output only (`output: 'static'`), no SSR adapter
-- Respects `prefers-reduced-motion` (hero swaps `demo.gif` for `dashboard.png`) and
+- Respects `prefers-reduced-motion` (hero swaps the demo video for the static `dashboard.png`) and
   `prefers-color-scheme` (dark default TUI palette, light palette tokens)
 
 ## Related
